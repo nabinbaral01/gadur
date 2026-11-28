@@ -1,0 +1,12 @@
+# Admin user accounts (hashed passwords). Read by /api through GitHub, never served publicly.
+data/
+README.md
+
+# Old design drafts (kept locally, not published)
+theme1/
+theme2/
+images/logo-original.png
+
+# Local secrets
+.env*
+.vercel/
