@@ -37,31 +37,88 @@ window.SITE_CONTENT = {
     ],
     "button": "Contact Us",
     "points": [
-      { "title": "Mobile Friendly", "text": "Works on every phone, tablet and computer." },
-      { "title": "Fast Loading", "text": "Opens quickly even on slow mobile data." },
-      { "title": "Nepali & English", "text": "Content in both languages when you need it." },
-      { "title": "Easy to Update", "text": "Add notices, photos and reports yourself." }
+      {
+        "title": "Mobile Friendly",
+        "text": "Works on every phone, tablet and computer."
+      },
+      {
+        "title": "Fast Loading",
+        "text": "Opens quickly even on slow mobile data."
+      },
+      {
+        "title": "Nepali & English",
+        "text": "Content in both languages when you need it."
+      },
+      {
+        "title": "Easy to Update",
+        "text": "Add notices, photos and reports yourself."
+      }
     ]
   },
   "services": {
     "smallTitle": "Our Services",
     "title": "What we do",
     "items": [
-      { "icon": "hydro", "title": "Hydropower Website", "text": "Project details, construction progress, gallery, Board of Directors, IPO and share notices, AGM and annual reports." },
-      { "icon": "government", "title": "Nagarpalika Website", "text": "Elected officials, ward offices, staff, notices, tenders, budget and programs, citizen charter and downloads." },
-      { "icon": "business", "title": "Business Website", "text": "Company profile, services or products, gallery, contact form and map for any kind of business." },
-      { "icon": "school", "title": "School & Organization", "text": "Websites for schools, colleges, cooperatives and NGOs with notices, events, results and forms." },
-      { "icon": "hosting", "title": "Domain & Hosting", "text": ".com.np, .gov.np and .com domain setup, fast hosting and free SSL certificate." },
-      { "icon": "support", "title": "Maintenance & Support", "text": "Regular updates, backups, content uploading and quick help whenever you need it." }
+      {
+        "icon": "hydro",
+        "title": "Hydropower Website",
+        "text": "Project details, construction progress, gallery, Board of Directors, IPO and share notices, AGM and annual reports."
+      },
+      {
+        "icon": "government",
+        "title": "Nagarpalika Website",
+        "text": "Elected officials, ward offices, staff, notices, tenders, budget and programs, citizen charter and downloads."
+      },
+      {
+        "icon": "business",
+        "title": "Business Website",
+        "text": "Company profile, services or products, gallery, contact form and map for any kind of business."
+      },
+      {
+        "icon": "school",
+        "title": "School & Organization",
+        "text": "Websites for schools, colleges, cooperatives and NGOs with notices, events, results and forms."
+      },
+      {
+        "icon": "hosting",
+        "title": "Domain & Hosting",
+        "text": ".com.np, .gov.np and .com domain setup, fast hosting and free SSL certificate."
+      },
+      {
+        "icon": "support",
+        "title": "Maintenance & Support",
+        "text": "Regular updates, backups, content uploading and quick help whenever you need it."
+      }
     ]
   },
   "work": {
     "smallTitle": "Our Work",
     "title": "Sample websites",
     "items": [
-      { "previewText": "Sample Khola Hydropower Ltd.", "title": "Hydropower Company Website", "text": "Project features, investor relations, notices, reports and gallery.", "link": "demo/hydropower/index.html", "linkText": "View demo", "image": "" },
-      { "previewText": "Nagarpalika Website", "title": "Municipality Website", "text": "Officials, wards, notices, tenders, budget and downloads.", "link": "", "linkText": "Coming soon", "image": "" },
-      { "previewText": "Business Website", "title": "Business Website", "text": "Company profile, services, gallery and contact.", "link": "", "linkText": "Coming soon", "image": "" }
+      {
+        "previewText": "Sample Khola Hydropower Ltd.",
+        "title": "Hydropower Company Website",
+        "text": "Project features, investor relations, notices, reports and gallery.",
+        "link": "demo/hydropower/index.html",
+        "linkText": "View demo",
+        "image": ""
+      },
+      {
+        "previewText": "Nagarpalika Website",
+        "title": "Municipality Website",
+        "text": "Officials, wards, notices, tenders, budget and downloads.",
+        "link": "",
+        "linkText": "Coming soon",
+        "image": ""
+      },
+      {
+        "previewText": "Business Website",
+        "title": "Business Website",
+        "text": "Company profile, services, gallery and contact.",
+        "link": "",
+        "linkText": "Coming soon",
+        "image": ""
+      }
     ]
   },
   "gallery": {
@@ -73,19 +130,43 @@ window.SITE_CONTENT = {
     "smallTitle": "Why Choose Us",
     "title": "Why work with Gadur",
     "items": [
-      { "title": "We know the sector", "text": "We understand what hydropower companies and Palikas need to show on their website." },
-      { "title": "Fair pricing", "text": "Honest quotes based on what you need, with no hidden cost." },
-      { "title": "On time delivery", "text": "Most websites are ready within 2 to 4 weeks." },
-      { "title": "Local support", "text": "Talk to us directly by phone or WhatsApp." }
+      {
+        "title": "We know the sector",
+        "text": "We understand what hydropower companies and Palikas need to show on their website."
+      },
+      {
+        "title": "Fair pricing",
+        "text": "Honest quotes based on what you need, with no hidden cost."
+      },
+      {
+        "title": "On time delivery",
+        "text": "Most websites are ready within 2 to 4 weeks."
+      },
+      {
+        "title": "Local support",
+        "text": "Talk to us directly by phone or WhatsApp."
+      }
     ]
   },
   "team": {
     "smallTitle": "Our Team",
     "title": "Meet our team",
     "members": [
-      { "name": "Team Member 1", "role": "Founder & Developer", "photo": "" },
-      { "name": "Team Member 2", "role": "Web Designer", "photo": "" },
-      { "name": "Team Member 3", "role": "Marketing & Client Support", "photo": "" }
+      {
+        "name": "Nabin Baral",
+        "role": "Founder & Developer",
+        "photo": "images/uploads/ed9ed010916b178a.jpg"
+      },
+      {
+        "name": "Sushil Baral",
+        "role": "Founder/Marketing & Client Support",
+        "photo": "images/uploads/7e539a7729ef870f.jpg"
+      },
+      {
+        "name": "Santosh Baral",
+        "role": "Founder & Developer",
+        "photo": "images/uploads/010c28fa4dd5d26e.jpg"
+      }
     ]
   },
   "cta": {
