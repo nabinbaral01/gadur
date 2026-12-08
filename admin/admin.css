@@ -140,6 +140,10 @@ a { color: inherit; text-decoration: none; }
 .card-body { padding: 20px; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 
+.local-banner { display: flex; align-items: center; gap: 10px; background: #fffbeb; color: #92400e; border-bottom: 1px solid #fde68a; padding: 10px 20px; font-size: 13.5px; font-weight: 500; }
+.local-banner span:not(.ic) { flex: 1; }
+.local-banner .ic { color: #d97706; }
+
 /* ---------- Dashboard ---------- */
 .welcome { background: var(--side); color: #fff; border-radius: var(--radius); padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 18px; overflow: hidden; position: relative; }
 .welcome h2 { font-size: 20px; margin-bottom: 6px; }

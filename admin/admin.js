@@ -84,6 +84,7 @@
     mobile: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
     refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
     github: '<path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+    save: '<path d="M5 3h11l3 3v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM8 3v5h7V3M8 21v-7h8v7"/>',
     lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
   };
   // Same icons the website uses for services (render.js).
@@ -343,12 +344,17 @@
 
   function doPublish() {
     if (state.mode !== "server") {
-      download();
-      toast("content.js downloaded. Replace the file in your website folder.", "ok");
+      lsSet(STORE.draft, { content: state.content, savedAt: Date.now() });
+      modal({
+        title: "Saved in this browser",
+        text: "Your changes are saved on this computer, but they are not on the live website yet because you are not signed in. " +
+          "Sign in and click \"Save & publish\" to put them live. Your changes will still be here after you sign in.",
+        ok: "Sign in now", cancel: "Keep editing"
+      }).then(function (yes) { if (yes) { lsDel(STORE.mode); showLogin(); } });
       return;
     }
-    if (!isDirty()) { toast("Nothing to publish. Everything is up to date.", ""); return; }
-    modal({ title: "Publish changes?", text: "Your changes will go live on the website in about a minute.", ok: "Publish" })
+    if (!isDirty()) { toast("Nothing to save. Everything is already live.", ""); return; }
+    modal({ title: "Save and publish?", text: "Your changes will be saved and go live on the website in about a minute.", ok: "Save & publish" })
       .then(function (yes) {
         if (!yes) return;
         var btn = document.getElementById("publishBtn");
@@ -914,10 +920,12 @@
   function topbar() {
     var p = PAGE[state.page];
     var dirty = isDirty();
-    var pill = dirty ? h("span", { class: "pill warn", text: "Unpublished changes" })
-      : h("span", { class: "pill ok", text: state.mode === "server" ? "All changes published" : "No changes" });
+    var server = state.mode === "server";
+    var pill = dirty
+      ? h("span", { class: "pill warn", text: server ? "Unsaved changes" : "Saved in this browser only" })
+      : h("span", { class: "pill ok", text: server ? "All changes are live" : "No changes" });
     var publishBtn = h("button", { id: "publishBtn", type: "button", class: "btn btn-primary", onClick: doPublish },
-      icon(state.mode === "server" ? "upload" : "download"), h("span", { text: state.mode === "server" ? "Publish" : "Download" }));
+      icon("save"), h("span", { text: server ? "Save & publish" : "Save" }));
     if (state.mode === "server" && !dirty) publishBtn.disabled = true;
     return h("header", { class: "topbar" },
       h("button", { type: "button", class: "icon-btn menu-toggle", "aria-label": "Menu", onClick: function () {
@@ -979,6 +987,11 @@
     var scroll = els.content ? els.content.scrollTop : 0;
     var samePage = els.lastPage === state.page;
     els.content.innerHTML = "";
+    if (state.mode !== "server") {
+      els.content.appendChild(h("div", { class: "local-banner" }, icon("alert"),
+        h("span", { text: "You are not signed in. Changes are saved only in this browser and are not on the live website." }),
+        h("button", { type: "button", class: "btn btn-sm btn-dark", text: "Sign in", onClick: function () { lsDel(STORE.mode); showLogin(); } })));
+    }
     els.content.appendChild(renderPage());
     els.content.scrollTop = samePage ? scroll : 0;
     els.lastPage = state.page;
