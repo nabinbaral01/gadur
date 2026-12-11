@@ -15,7 +15,6 @@ Plain HTML, CSS and JS. No build step. Hosts on Vercel as a static site.
 | `admin/` | Admin page to edit the content |
 | `api/` | Server code for admin login and publishing (runs on Vercel) |
 | `data/admin.json` | Admin users with hashed passwords (created automatically, never public) |
-| `demo/hydropower/` | Sample hydropower client website |
 | `theme1/`, `theme2/` | Old design drafts (can be deleted) |
 
 ## Admin page

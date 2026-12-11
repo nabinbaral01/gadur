@@ -96,14 +96,6 @@ window.SITE_CONTENT = {
     "title": "Sample websites",
     "items": [
       {
-        "previewText": "Sample Khola Hydropower Ltd.",
-        "title": "Hydropower Company Website",
-        "text": "Project features, investor relations, notices, reports and gallery.",
-        "link": "demo/hydropower/index.html",
-        "linkText": "View demo",
-        "image": ""
-      },
-      {
         "previewText": "Nagarpalika Website",
         "title": "Municipality Website",
         "text": "Officials, wards, notices, tenders, budget and downloads.",
